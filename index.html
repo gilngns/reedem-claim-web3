@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Web3 Attendance</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-left">
+    <div class="logo">Web3Attendance</div>
+    <div class="nav-link active" onclick="showPage('attendance',this)">Attendance</div>
+    <div class="nav-link" onclick="showPage('redeem',this)">Redeem</div>
+    <div class="nav-link" onclick="showPage('history',this)">History</div>
+  </div>
+
+  <div class="wallet">
+    <div id="walletAddress">Not Connected</div>
+    <span><span id="walletBalance">0</span> ABS</span>
+  </div>
+</nav>
+
+<main>
+
+<!-- ATTENDANCE -->
+<section id="attendance" class="section">
+  <div class="card">
+    <h1>Daily Attendance</h1>
+    <p>Claim your daily reward on-chain.</p>
+
+    <button id="connectBtn" class="primary">Connect Wallet</button>
+    <button id="claimBtn" class="primary hidden">Claim Reward</button>
+
+    <div id="status"></div>
+  </div>
+</section>
+
+<!-- REDEEM -->
+<section id="redeem" class="section hidden">
+  <div class="card">
+    <h1>Redeem Rewards</h1>
+
+    <div class="grid">
+      <div>
+        <h3>Pulsa 10K</h3>
+        <p>100 ABS</p>
+        <button class="secondary" onclick="redeem(100)">Redeem</button>
+      </div>
+
+      <div>
+        <h3>Voucher Game</h3>
+        <p>250 ABS</p>
+        <button class="secondary" onclick="redeem(250)">Redeem</button>
+      </div>
+
+      <div>
+        <h3>Merchandise</h3>
+        <p>500 ABS</p>
+        <button class="secondary" onclick="redeem(500)">Redeem</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="section hidden">
+  <div class="card">
+    <h1>Blockchain History</h1>
+    <p>On-chain transaction history</p>
+    <div id="historyList">Connect wallet to load history.</div>
+  </div>
+</section>
+
+</main>
+
+</body>
+</html>
